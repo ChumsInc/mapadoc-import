@@ -6,13 +6,6 @@ try {
 
     Add-Type -Path "C:\Sage\mapadoc-import\WinSCP-6.7.2-Automation\netstandard2.0\WinSCPnet.dll"
 
-    # Define the path to the credentials file and check if it exists
-    # 1: Open a powershell terminal as CHISCO-HAWAII\Sage100
-    # -- PS C:\<some-path> Remove-Module PSReadLine
-    # -- PS C:\<some-path> Start-Process powershell -Credential (Get-Credential)
-    # 2: Run the following command to create a credentials file with the encrypted password:
-    # -- PS C:\<some-path> Read-Host -AsSecureString | ConvertFrom-SecureString | Out-File "C:\<path-to-credentials>\spscommerce-credentials.txt"
-
     $credentialsFilePath = "C:\Sage\mapadoc-import\spscommerce-credentials.txt"
     if (-not (Test-Path $credentialsFilePath)) {
         Write-Error "Credentials file not found: $credentialsFilePath"
