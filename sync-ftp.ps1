@@ -4,7 +4,7 @@ try {
     # Download from https://winscp.net/eng/downloads.php and install it, then reference the DLL below
     # Note: The version of the DLL must match the version of WinSCP installed on your system
 
-    Add-Type -Path "C:\Sage\WinSCP-6.7.2-Automation\netstandard2.0\WinSCPnet.dll"
+    Add-Type -Path "C:\Sage\mapadoc-import\WinSCP-6.7.2-Automation\netstandard2.0\WinSCPnet.dll"
 
     # Define the path to the credentials file and check if it exists
     # 1: Open a powershell terminal as CHISCO-HAWAII\Sage100
