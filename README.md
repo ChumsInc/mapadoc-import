@@ -2,10 +2,11 @@
 This package utilizes WinSCP for downloading and uploading EDI documnents for Sage 100 MAPADOC
 These instructions assume:
 - Sage 100 is installed at C:\Sage\Sage 100\ - adjust the paths as needed depending on your actual path.
-- Your Sage100 user name is DomainName\Sage100
+- Your user name is DOMAIN\Sage100
 
 
 ## Requirements:
+- Powershell 7
 - Windows Task Scheduler
 - WinSCP Program
 - WinSCP .NET assembly / COM library
@@ -13,7 +14,7 @@ These instructions assume:
 
 ## Download the mapadoc-import repository
 - https://github.com/ChumsInc/mapadoc-import
-- Save in C:\Sage\Sage 100\ path
+- Save in C:\Sage\ path
 
 ## Installation and .NET assemply instrunctions
 - https://winscp.net/eng/downloads.php
@@ -26,7 +27,7 @@ These instructions assume:
     ```
 - Install or upgrade WinSCP
 - Unzip the WinSCP-version-Automation.zip file
-- Copy the extracted folder to C:\Sage\Sage 100\
+- Copy the extracted folder to C:\Sage\
 - I found no need to register the DLL since it is included in the sync-ftp.ps1 script
 
 
@@ -34,12 +35,15 @@ These instructions assume:
 Credentials need to be created and stored securely. Note that the credential file can only be read by the creator of the credential file.
 In my case I found the the Remove-Module PSReadLine was required because the new PS window did not allow input.
 ```
-# 1: Open a powershell terminal as DomainName\Sage100:
-PS C:\<some-path> Remove-Module PSReadLine
-PS C:\<some-path> Start-Process powershell -Credential (Get-Credential)
+# 1: Open a powershell terminal as DOMAIN\Sage100:
+PS C:\<some-path> runas /user:username@domain 'C:\Program Files\PowerShell\7\pwsh.exe'
 
 # 2: Run the following command to create a credentials file with the encrypted password:
 PS C:\<some-path> Read-Host -AsSecureString | ConvertFrom-SecureString | Out-File "C:\<path-to-credentials>\spscommerce-credentials.txt"
+enter the password and press enter
+
+# 3: If desired, verify the password
+PS C:\<some-path> Get-Content "C:\<path-to-credentials>\spscommerce-credentials.txt" | ConvertTo-SecureString | ConvertFrom-SecureString -AsPlainText
 ```
 
 
@@ -47,8 +51,12 @@ PS C:\<some-path> Read-Host -AsSecureString | ConvertFrom-SecureString | Out-Fil
 Ensure the following directories are created inside of the MAS90 folder:
 - `EC-IN\SPS\`
 - `EC-IN\SPS Test\`
+- `EC-IN\History\`
+- `EC-IN\HistoryTesting\`
 - `EC-OUT\SPS\`
 - `EC-OUT\SPS Test\`
+- `EC-OUT\History\`
+- `EC-OUT\HistoryTesting\`
 
 ## Configure variables and paths
 Configure the variables and paths as needed
@@ -60,6 +68,6 @@ $baseDir - will generally be the C:\Sage\Sage 100\MAS90\
 
 ## Windows Task
 Configure a task in Windows Task Scheduler to run the sync-ftp.ps1 file
-- Run As: DomainName\Sage100
+- Run As: DOMAIN\Sage100
 - Schedule the tasks to run every 20 minutes
 - When ready to go live, set ```$removeFilesAfterTransfer = $true``` to delete the EDI files from the remote host and the Sage server after a successful
