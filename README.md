@@ -2,7 +2,7 @@
 This package utilizes WinSCP for downloading and uploading EDI documnents for Sage 100 MAPADOC
 These instructions assume:
 - Sage 100 is installed at C:\Sage\Sage 100\ - adjust the paths as needed depending on your actual path.
-- Your Sage100 user name is <domain>\Sage100
+- Your Sage100 user name is DomainName\Sage100
 
 
 ## Requirements:
@@ -25,7 +25,7 @@ These instructions assume:
     PS C:\<downloads-path> > (File-GetHash <download file>).Hash -eq "<hash>"
     ```
 - Install or upgrade WinSCP
-- Unzip the WinSCP-<version>-Automation.zip file
+- Unzip the WinSCP-version-Automation.zip file
 - Copy the extracted folder to C:\Sage\Sage 100\
 - I found no need to register the DLL since it is included in the sync-ftp.ps1 script
 
@@ -34,7 +34,7 @@ These instructions assume:
 Credentials need to be created and stored securely. Note that the credential file can only be read by the creator of the credential file.
 In my case I found the the Remove-Module PSReadLine was required because the new PS window did not allow input.
 ```
-# 1: Open a powershell terminal as CHISCO-HAWAII\Sage100:
+# 1: Open a powershell terminal as DomainName\Sage100:
 PS C:\<some-path> Remove-Module PSReadLine
 PS C:\<some-path> Start-Process powershell -Credential (Get-Credential)
 
@@ -60,6 +60,6 @@ $baseDir - will generally be the C:\Sage\Sage 100\MAS90\
 
 ## Windows Task
 Configure a task in Windows Task Scheduler to run the sync-ftp.ps1 file
-- Run As: <domain>\Sage100
+- Run As: DomainName\Sage100
 - Schedule the tasks to run every 20 minutes
 - When ready to go live, set ```$removeFilesAfterTransfer = $true``` to delete the EDI files from the remote host and the Sage server after a successful
