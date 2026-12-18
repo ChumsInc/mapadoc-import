@@ -13,7 +13,7 @@ try {
     # 2: Run the following command to create a credentials file with the encrypted password:
     # -- PS C:\<some-path> Read-Host -AsSecureString | ConvertFrom-SecureString | Out-File "C:\<path-to-credentials>\spscommerce-credentials.txt"
 
-    $credentialsFilePath = "C:\Users\steve\temp\spscommerce-credentials.txt"
+    $credentialsFilePath = "C:\Sage\mapadoc-import\spscommerce-credentials.txt"
     if (-not (Test-Path $credentialsFilePath)) {
         Write-Error "Credentials file not found: $credentialsFilePath"
         exit 1
@@ -21,7 +21,7 @@ try {
 
     # Configure local directories for input and output files.
     # The $baseDir is typically C:\Sage\Sage100\MAS90\
-    $baseDir = "C:\Users\steve\temp\"
+    $baseDir = "C:\Sage\Sage 100 2026\MAS90\"
     
     $localInDir = Join-Path $baseDir "EC-IN\SPS\"
     $localTestInDir = Join-Path $baseDir "EC-IN\SPS Test\"
@@ -29,7 +29,12 @@ try {
     $localOutDir = Join-Path $baseDir "EC-OUT\SPS\"
     $localTestOutDir = Join-Path $baseDir "EC-OUT\SPS Test\"
 
-    
+    $logDir = "C:\Sage\mapadoc-import\logs\"
+    $logDate = Get-Date -Format "yyyy-MM"
+    $logFile = Join-Path $logDir "spscommerce-ftp-$logDate.log"
+
+
+
     # Set to $true if you want to delete local files after successful transfer, should be true for production, false for testing
     $removeFilesAfterTransfer = $false  
 
@@ -48,7 +53,7 @@ try {
 
     $session = New-Object WinSCP.Session
     $session.ExecutablePath = "C:\Program Files (x86)\WinSCP\WinSCP.exe"
-    $session.SessionLogPath = "C:\Users\steve\temp\spscommerce-ftp.log"
+    $session.SessionLogPath = $logFile
 
     try {
         $session.Open($sessionOptions)
