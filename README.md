@@ -22,7 +22,7 @@ These instructions assume:
 - Download the .NET assemply / COM library
 - Verify the WinSCP checksums before installing / unzipping
     ```
-    PS C:\<downloads-path> > (File-GetHash <download file>).Hash -eq "<hash>"
+    PS C:\<downloads-path> > (Get-FileHash <download file>).Hash -eq "<hash>"
     ```
 - Install or upgrade WinSCP
 - Unzip the WinSCP-version-Automation.zip file
